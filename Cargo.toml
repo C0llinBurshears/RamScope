@@ -1,0 +1,19 @@
+[package]
+name = "ramscope"
+version = "0.1.0"
+edition = "2021"
+description = "A Windows task manager that shows every process, including the hidden system ones, and where all your RAM actually went."
+
+[dependencies]
+eframe = "0.38"
+egui_extras = "0.38"
+
+[features]
+# Only used to type-check the Windows code from a non-Windows machine.
+check_win = []
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
